@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Question</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.active {
+  display: flex;
+}
+
+/* MOBILE BLOCK */
+#mobile {
+  background: white;
+  color: black;
+  padding: 20px;
+}
+
+/* INTRO */
+#intro {
+  background: white;
+  color: black;
+}
+
+#intro h1 {
+  font-size: 26px;
+  font-weight: normal;
+}
+
+.next-btn {
+  margin-top: 30px;
+  padding: 12px 26px;
+  font-size: 16px;
+  background: white;
+  color: black;
+  border: 2px solid black;
+  cursor: pointer;
+}
+
+/* QUESTION */
+#question {
+  background: #f6a6a6;
+}
+
+.card {
+  background: #ffdcdc;
+  padding: 60px 30px;
+  border-radius: 24px;
+  width: 650px;
+  max-width: 90%;
+  position: relative;
+  z-index: 2;
+}
+
+#question h1 {
+  font-family: 'Caveat', cursive;
+  font-size: 58px;
+  color: #8b0000;
+  margin-bottom: 50px;
+}
+
+.buttons {
+  position: relative;
+  height: 90px;
+}
+
+button {
+  padding: 14px 36px;
+  font-size: 18px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+  position: absolute;
+  left: 40px;
+}
+
+#no {
+  background: white;
+  color: #ff4d6d;
+  border: 2px solid #ff4d6d;
+  position: absolute;
+  right: 40px;
+}
+
+/* FLOATING */
+.float {
+  position: absolute;
+  animation: floatUp 7s linear infinite;
+  opacity: 0.7;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+
+/* CELEBRATION */
+#celebration {
+  background: rgba(255,182,193,0.95);
+  flex-direction: column;
+}
+
+#celebration .top {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+#celebration .yay {
+  font-size: 50px;
+  color: #8b0000;
+  margin-bottom: 20px;
+}
+
+#celebration img {
+  width: 480px;
+  max-width: 90%;
+  border-radius: 20px;
+}
+
+/* FINAL */
+#final {
+  background: #f6a6a6;
+}
+
+#final h1 {
+  font-family: 'Caveat', cursive;
+  font-size: 40px;
+  color: #8b0000;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MOBILE BLOCK -->
+<div class="screen" id="mobile">
+  <h1>Please open this on a laptop or desktop 💻</h1>
+</div>
+
+<!-- INTRO -->
+<div class="screen" id="intro">
+  <div>
+    <h1>I have a question I'd really like to know the answer to</h1>
+    <button class="next-btn" onclick="go('question', true)">Next →</button>
+  </div>
+</div>
+
+<!-- QUESTION -->
+<div class="screen" id="question">
+  <div class="card">
+    <h1>Eshall, will you be my Valentine?</h1>
+    <div class="buttons" id="area">
+      <button id="yes" onclick="go('celebration')">YES</button>
+      <button id="no">NO</button>
+    </div>
+  </div>
+</div>
+
+<!-- CELEBRATION -->
+<div class="screen" id="celebration">
+  <div class="top">❤️ ❤️</div>
+  <div class="yay">YAYYY</div>
+
+  <!-- Online Tenor GIF -->
+  <img src="https://media.tenor.com/0AVbKGY_MxMAAAAC/happy-excited.gif">
+
+  <br><br>
+  <button class="next-btn" onclick="go('final')">Next →</button>
+</div>
+
+<!-- FINAL -->
+<div class="screen" id="final">
+  <h1 style="max-width: 700px; margin: auto; text-align: center;">
+  I’d really love to take you out on more fun dates like the last one we had.
+  you’re such a sweet, genuine, kind hearted, and honestly an amazinggggg
+  person. you give off such cool vibes and i feel really comfortable around
+  you, and more importantly, I'm myself around you. I wanted to ask in a
+  different way because i wasn't able to ask u irl (sorry, kinda forgot)
+  + I think you’re special. hope you say yes ❤️
+  </h1>
+</div>
+
+<script>
+if (window.innerWidth < 900) {
+  document.getElementById("mobile").classList.add("active");
+} else {
+  document.getElementById("intro").classList.add("active");
+}
+
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const area = document.getElementById("area");
+
+let scale = 1;
+let floatingStarted = false;
+
+area.addEventListener("mousemove", e => {
+  const r = noBtn.getBoundingClientRect();
+  const d = Math.hypot(
+    e.clientX - (r.left + r.width / 2),
+    e.clientY - (r.top + r.height / 2)
+  );
+
+  if (d < 90) {
+    const maxX = area.clientWidth / 2 - noBtn.offsetWidth - 20;
+    noBtn.style.right = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * 40 + "px";
+
+    scale += 0.04;
+    yesBtn.style.transform = `scale(${scale})`;
+  }
+});
+
+function go(id, startFloat = false) {
+  document.querySelectorAll('.screen').forEach(s =>
+    s.classList.remove('active')
+  );
+  document.getElementById(id).classList.add('active');
+
+  if (startFloat && !floatingStarted) {
+    floatingStarted = true;
+    setInterval(() => {
+      const f = document.createElement("div");
+      f.className = "float";
+      f.innerHTML = Math.random() > 0.5 ? "❤️" : "🌹";
+      f.style.left = Math.random() * 100 + "vw";
+      f.style.fontSize = Math.random() * 20 + 16 + "px";
+      document.body.appendChild(f);
+      setTimeout(() => f.remove(), 7000);
+    }, 350);
+  }
+}
+</script>
+
+</body>
+</html>
